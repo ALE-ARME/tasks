@@ -37,7 +37,7 @@ index 070dad2..a555ac4 100644
          EntitlementSubscriptionProvider(
              entitlement = get(),
 -            debugPro = get<TasksPreferences>().debugProFlow,
--            googleAndMicrosoftRequirePro = true,
+-            googleTasksRequiresPro = true,
 -            verifyBeforeSync = true,
 +            debugPro = flowOf(true),
 +            googleTasksRequiresPro = false,
