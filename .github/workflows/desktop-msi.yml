@@ -87,7 +87,7 @@ jobs:
             echo "::error::patch left conflict markers behind"
             exit 1
           fi
-          grep -q 'thirdPartySyncRequiresPro = false' composeApp/src/desktopMain/kotlin/org/tasks/di/DesktopModule.kt
+          grep -q 'googleTasksRequiresPro = false' composeApp/src/desktopMain/kotlin/org/tasks/di/DesktopModule.kt
           grep -q 'hasPro: Boolean get() = true' composeApp/src/commonMain/kotlin/org/tasks/di/CoreModule.kt
           echo "CalDAV patch applied on top of ${{ steps.tag.outputs.tag }}"
 

@@ -27,12 +27,12 @@ index 070dad2..a555ac4 100644
              versionCode = JvmBuildConfig.VERSION_CODE,
              billingProvider = BillingProvider.STRIPE,
              supportsPlayLinkRestore = true,
--            thirdPartySyncRequiresPro = true,
-+            thirdPartySyncRequiresPro = false,
+-            googleTasksRequiresPro = true,
++            googleTasksRequiresPro = false,
              supportsCaldav = true,
              supportsEteSync = true,
              supportsGoogleTasks = true,
-@@ -379,9 +380,9 @@ actual fun platformModule(): Module = module {
+@@ -379,8 +380,8 @@ actual fun platformModule(): Module = module {
      single<SubscriptionProvider> {
          EntitlementSubscriptionProvider(
              entitlement = get(),
@@ -40,7 +40,7 @@ index 070dad2..a555ac4 100644
 -            googleAndMicrosoftRequirePro = true,
 -            verifyBeforeSync = true,
 +            debugPro = flowOf(true),
-+            googleAndMicrosoftRequirePro = false,
++            googleTasksRequiresPro = false,
 +            verifyBeforeSync = false,
          )
      }
