@@ -108,7 +108,7 @@ jobs:
             reason="first desktop build"
           else
             changed=$(git diff --name-only "refs/tags/$previous" "refs/tags/$tag" -- \
-              composeApp kmp data cert4android gradle libs \
+              desktopApp kmp data cert4android gradle libs \
               build.gradle.kts settings.gradle.kts gradle.properties version.properties)
             if [ -n "$changed" ]; then
               build=true

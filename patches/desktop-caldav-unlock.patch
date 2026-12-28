@@ -1,29 +1,16 @@
-diff --git a/composeApp/src/commonMain/kotlin/org/tasks/di/CoreModule.kt b/composeApp/src/commonMain/kotlin/org/tasks/di/CoreModule.kt
-index d799f63..dc935d2 100644
---- a/composeApp/src/commonMain/kotlin/org/tasks/di/CoreModule.kt
-+++ b/composeApp/src/commonMain/kotlin/org/tasks/di/CoreModule.kt
-@@ -399,7 +399,7 @@ val coreModule: Module = module {
-         }
-         object : org.tasks.billing.PurchaseState {
-             override val hasTasksAccount: Boolean get() = _hasTasksAccount.value
--            override val hasPro: Boolean get() = hasTasksAccount || _hasSubscription.value
-+            override val hasPro: Boolean get() = true
-             override val hasTasksSubscription: Boolean
-                 get() = _hasTasksSubscription.value || hasTasksAccount
-         }
-diff --git a/composeApp/src/desktopMain/kotlin/org/tasks/di/DesktopModule.kt b/composeApp/src/desktopMain/kotlin/org/tasks/di/DesktopModule.kt
-index 070dad2..a555ac4 100644
---- a/composeApp/src/desktopMain/kotlin/org/tasks/di/DesktopModule.kt
-+++ b/composeApp/src/desktopMain/kotlin/org/tasks/di/DesktopModule.kt
-@@ -7,6 +7,7 @@ import at.bitfire.cert4android.DesktopUserDecisionRegistry
- import com.todoroo.astrid.alarms.AlarmService
+diff --git a/desktopApp/src/desktopMain/kotlin/org/tasks/di/DesktopModule.kt b/desktopApp/src/desktopMain/kotlin/org/tasks/di/DesktopModule.kt
+index 1db2a7ccf0..925751b115 100644
+--- a/desktopApp/src/desktopMain/kotlin/org/tasks/di/DesktopModule.kt
++++ b/desktopApp/src/desktopMain/kotlin/org/tasks/di/DesktopModule.kt
+@@ -8,6 +8,7 @@ import com.todoroo.astrid.alarms.AlarmService
  import com.todoroo.astrid.service.CommonUpgrades
+ import java.io.File
  import kotlinx.coroutines.flow.Flow
 +import kotlinx.coroutines.flow.flowOf
  import org.koin.core.module.Module
  import org.koin.core.module.dsl.factoryOf
  import org.koin.core.module.dsl.singleOf
-@@ -179,7 +180,7 @@ actual fun platformModule(): Module = module {
+@@ -182,7 +183,7 @@ fun platformModule(): Module = module {
              versionCode = JvmBuildConfig.VERSION_CODE,
              billingProvider = BillingProvider.STRIPE,
              supportsPlayLinkRestore = true,
@@ -32,7 +19,7 @@ index 070dad2..a555ac4 100644
              supportsCaldav = true,
              supportsEteSync = true,
              supportsGoogleTasks = true,
-@@ -379,8 +380,8 @@ actual fun platformModule(): Module = module {
+@@ -354,9 +355,9 @@ fun platformModule(): Module = module {
      single<SubscriptionProvider> {
          EntitlementSubscriptionProvider(
              entitlement = get(),
@@ -44,12 +31,12 @@ index 070dad2..a555ac4 100644
 +            verifyBeforeSync = false,
          )
      }
-     single<DesktopLinkClient> {
+     single { SseTokenProvider(get()) } bind FcmTokenProvider::class
 diff --git a/kmp/src/commonMain/kotlin/org/tasks/caldav/CaldavSynchronizer.kt b/kmp/src/commonMain/kotlin/org/tasks/caldav/CaldavSynchronizer.kt
-index a2ab06e..18860e7 100644
+index 7f443cb467..1008caac8d 100644
 --- a/kmp/src/commonMain/kotlin/org/tasks/caldav/CaldavSynchronizer.kt
 +++ b/kmp/src/commonMain/kotlin/org/tasks/caldav/CaldavSynchronizer.kt
-@@ -103,10 +103,6 @@ class CaldavSynchronizer(
+@@ -110,10 +110,6 @@ class CaldavSynchronizer @Inject constructor(
  ) {
      suspend fun sync(account: CaldavAccount, hasPro: Boolean) {
          Logger.d(TAG) { "Synchronizing $account" }
@@ -60,3 +47,16 @@ index a2ab06e..18860e7 100644
          if (account.password.isNullOrBlank()) {
              setError(account, if (account.isTasksOrg) {
                  ERROR_UNAUTHORIZED
+diff --git a/kmp/src/nonAndroidMain/kotlin/org/tasks/di/CoreModule.kt b/kmp/src/nonAndroidMain/kotlin/org/tasks/di/CoreModule.kt
+index 44e83175fe..d8debb7443 100644
+--- a/kmp/src/nonAndroidMain/kotlin/org/tasks/di/CoreModule.kt
++++ b/kmp/src/nonAndroidMain/kotlin/org/tasks/di/CoreModule.kt
+@@ -371,7 +371,7 @@ val coreModule: Module = module {
+         }
+         object : org.tasks.billing.PurchaseState {
+             override val hasTasksAccount: Boolean get() = _hasTasksAccount.value
+-            override val hasPro: Boolean get() = hasTasksAccount || _hasSubscription.value
++            override val hasPro: Boolean get() = true
+             override val hasTasksSubscription: Boolean
+                 get() = _hasTasksSubscription.value || hasTasksAccount
+         }

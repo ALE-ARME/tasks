@@ -82,13 +82,13 @@ jobs:
             git reset --hard "$REF"
             patch -p1 -l -F3 < "$patchfile"
           fi
-          if grep -rq '<<<<<<<' composeApp/src/desktopMain/kotlin/org/tasks/di/DesktopModule.kt \
+          if grep -rq '<<<<<<<' desktopApp/src/desktopMain/kotlin/org/tasks/di/DesktopModule.kt \
               kmp/src/commonMain/kotlin/org/tasks/caldav/CaldavSynchronizer.kt; then
             echo "::error::patch left conflict markers behind"
             exit 1
           fi
-          grep -q 'googleTasksRequiresPro = false' composeApp/src/desktopMain/kotlin/org/tasks/di/DesktopModule.kt
-          grep -q 'hasPro: Boolean get() = true' composeApp/src/commonMain/kotlin/org/tasks/di/CoreModule.kt
+          grep -q 'googleTasksRequiresPro = false' desktopApp/src/desktopMain/kotlin/org/tasks/di/DesktopModule.kt
+          grep -q 'hasPro: Boolean get() = true' kmp/src/nonAndroidMain/kotlin/org/tasks/di/CoreModule.kt
           echo "CalDAV patch applied on top of ${{ steps.tag.outputs.tag }}"
 
       - name: Set up JDK and Gradle
@@ -111,17 +111,17 @@ jobs:
 
       - name: Build MSI
         shell: cmd
-        run: gradlew.bat :composeApp:packageMsi
+        run: gradlew.bat :desktopApp:packageMsi
 
       - name: Locate MSI
         id: msi
         shell: bash
         run: |
           set -euo pipefail
-          msi=$(find composeApp/build/compose/binaries/main/msi -name '*.msi' -type f | head -1)
+          msi=$(find desktopApp/build/compose/binaries/main/msi -name '*.msi' -type f | head -1)
           if [ -z "$msi" ]; then
             echo "::error::no MSI found"
-            ls -R composeApp/build/compose/binaries/main || true
+            ls -R desktopApp/build/compose/binaries/main || true
             exit 1
           fi
           echo "path=$msi" >> "$GITHUB_OUTPUT"
